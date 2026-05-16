@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Rasyaa · Blue Dark Portfolio | Coding + Arduino Otodidak</title>
+    <!-- Font & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e0e4f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141a2c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            font-weight: 600;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #9ca3cf;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 2rem 0 3rem 0;
+        }
+
+        .hero-text {
+            flex: 1.5;
+        }
+
+        .hero-badge {
+            background: #141c32;
+            color: #60a5fa;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid #3b82f640;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #60a5fa, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .desc {
+            font-size: 1.1rem;
+            color: #9ca3cf;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: #0a0e1a;
+            box-shadow: 0 6px 14px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #60a5fa;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid #3b82f6;
+            color: #60a5fa;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f620;
+            transform: translateY(-2px);
+        }
+
+        .hero-avatar {
+            flex: 1;
+            background: linear-gradient(145deg, #0f1628, #0a0e1a);
+            border-radius: 50%;
+            padding: 0.5rem;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+            border: 1px solid #3b82f640;
+        }
+
+        .avatar-icon {
+            font-size: 11rem;
+            color: #3b82f6;
+        }
+
+        section {
+            margin: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            border-left: 7px solid #3b82f6;
+            padding-left: 1.2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #0f1628;
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.4);
+            transition: all 0.25s ease;
+            border: 1px solid #1e2a4a;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #3b82f680;
+            box-shadow: 0 20px 30px -12px rgba(59, 130, 246, 0.2);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .funfact-bubble {
+            background: #0f1628;
+            border-radius: 36px;
+            padding: 1.8rem;
+            font-style: italic;
+            font-weight: 500;
+            margin-top: 1.5rem;
+            border: 1px solid #3b82f640;
+        }
+
+        .hobi-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .hobi-tag {
+            background: #141e38;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b0b8e0;
+            border: 1px solid #25345a;
+        }
+
+        footer {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #1e2a4a;
+            color: #6b72a0;
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .avatar-icon {
+                font-size: 7rem;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">⚡ rasyaa.zip</div>
+    <div class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#hobi">Hobi</a>
+        <a href="#funfact">Funfact</a>
+        <a href="#coding">Codingan</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- HERO section -->
+    <div class="hero" id="tentang">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fas fa-motorcycle"></i>  anak motor + otodidak arduino
+            </div>
+            <h1>Halo! gw <span class="highlight">Rasyaa</span> <br> Alfaraizel Damian</h1>
+            <p class="desc">
+                🔥 Anak pertama dari 2 bersaudara, sekolah di <strong>SMPN 191 Jakarta Barat</strong>.<br>
+                Lahir 4 Agustus 2010 → yep, masih bocil tapi jiwa udah engineer wkwkwk.<br>
+                <i class="fas fa-code"></i>  Sekarang lagi gila-gilaan sama <strong>Arduino (otodidak!)</strong> + coding, plus main motoran biar adem.
+            </p>
+            <div class="btn-group">
+                <a href="#coding" class="btn btn-primary"><i class="fab fa-arduino"></i>  Lihat Projekku</a>
+                <a href="#funfact" class="btn btn-outline"><i class="fas fa-smile-wink"></i>  Funfact gaul</a>
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <div class="avatar-icon">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <p style="font-weight: 500; margin-top: 1rem;">rasyaa_alfaraizel</p>
+            <div style="font-size: 0.8rem; color: #60a5fa;">#otodidakArduino</div>
+        </div>
+    </div>
+
+    <!-- About + Bang Haikal ngajarin coding, Arduino belajar sendiri -->
+    <section>
+        <div class="section-title">🧩 Gimanain sih gw?</div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-user-shield"></i>
+                <h3>Orang baru? Malu-malu kucing 😶</h3>
+                <p>Awalnya kaku, diem, sok cool. Tapi begitu udah kenal atau sendiri, jrengggg! <strong>rambutan mode on</strong> wkwkwkwk. Makanya kalo ketemu gw pertama kali jangan toxic ya ges ya.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>Guru sejati: Bang Haikal 🤟</h3>
+                <p><strong>Bang Haikal yang ngajarin gw coding!</strong> Dari beliau gw belajar dasar-dasar pemrograman, logika, sampe bisa bikin program sederhana. Tapi kalo masalah <strong>Arduino</strong>? Hehe itu gw <strong>belajar sendiri</strong> — iseng beli kit, ngulik tutorial, nyoba-nyoba sampe akhirnya jatuh cinta banget sama dunia embedded. Makasih bang haikal buat fondasi coding-nya! 🚀</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobi -->
+    <section id="hobi">
+        <div class="section-title">⛽ Hobi & kebahagiaan gw</div>
+        <div class="card" style="margin-bottom: 2rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+                <div><i class="fas fa-motorcycle" style="font-size: 3rem;"></i></div>
+                <div><h3 style="margin-bottom: 0.3rem;">Main motoran 🏍️💨</h3>
+                <p>Meskipun masih muda, jiwa knalpot brong udah nempel. Seneng bengkel-bengkelan, ngoprek, sensasi angin ngelewatin muka. Tapi tetep aman & pakai helm ya ges yaa!</p></div>
+            </div>
+            <div class="hobi-list">
+                <span class="hobi-tag"><i class="fab fa-arduino"></i> Arduino (otodidak)</span>
+                <span class="hobi-tag"><i class="fas fa-microchip"></i> C++</span>
+                <span class="hobi-tag"><i class="fas fa-wrench"></i> Ngoprek Skuter</span>
+                <span class="hobi-tag"><i class="fas fa-lightbulb"></i> IoT eksperimen</span>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-code"></i>
+                <h3>Coding (dari bang haikal)</h3>
+                <p>Dasar-dasar coding gw dapet dari bang haikal. Mulai dari logika if-else, perulangan, sampe ngerti alur program. Berkat beliau gw bisa paham struktur kode dengan baik.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-microchip"></i>
+                <h3>Arduino (otodidak murni)</h3>
+                <p>Nah kalo arduino, gw gas sendiri! Beli starter kit, nonton youtube, baca dokumentasi, sampe akhirnya bisa bikin project kaya sensor parkir, lampu rgb, dan lain-lain. Seru banget rasanya bisa ngoprek hardware langsung!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funfact -->
+    <section id="funfact">
+        <div class="section-title">🤣 Funfact ala anak Jakbar</div>
+        <div class="funfact-bubble">
+            <i class="fas fa-quote-left" style="color:#60a5fa; margin-right: 6px;"></i> 
+            <strong>FUNFACT PENTING:</strong> Awalnya diajarin coding sama bang haikal, dari situ penasaran. Pas nyoba Arduino, awalnya banyak error, komponen gosong, LED kedip-kedip sendiri wkwkwk. Tapi lama-lama malah candu dan sekarang lebih sering ngoprek hardware daripada main game.
+        </div>
+        <div class="grid-2" style="margin-top: 2rem;">
+            <div class="card">
+                <i class="fas fa-pizza-slice"></i>
+                <h3>Fakta random</h3>
+                <ul style="margin-left: 1.2rem; margin-top: 0.5rem;">
+                    <li>🔧 Pernah salah pasang kabel arduino, komponen sampe kepanasan (alhamdulillah ga meleduk).</li>
+                    <li>😭 Kalo ketemu stranger -> malu-maluin, pipi auto merah.</li>
+                    <li>👨‍👩‍👧‍👦 Anak pertama yang wajib ngasih contoh adek (tapi seringnya kami kompak gas).</li>
+                    <li>📚 Belajar Arduino dari youtube + dokumentasi, tanpa kursus.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-brain"></i>
+                <h3>Motto hidup gaul</h3>
+                <p>"Kalo gagal ya coba lagi, banyakin baca dokumentasi. Jangan malu buat nanya ke komunitas, tapi yang paling penting: gas aja dulu, baru mikirin hasil."</p>
+                <div style="margin-top: 1rem;">✨  #PemaluTapiKreatif #OtodidakArduino</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO PROJECT -->
+    <section id="coding">
+        <div class="section-title">🛠️ Project (hasil belajar sendiri & ngoding)</div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-robot"></i>
+                <h3>Sensor Parkir Sederhana</h3>
+                <p>Pake ultrasonic sensor HC-SR04 + buzzer + LED. Kalo kendaraan udah deket, bunyi nya makin kenceng. Ide dari hobi motor + pengen punya alarm parkir mini.</p>
+                <div class="hobi-list"><span class="hobi-tag">Arduino Uno</span><span class="hobi-tag">C++</span></div>
+            </div>
+            <div class="card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Magic Lamp RGB via Bluetooth</h3>
+                <p>Bisa ganti warna lampu kamar pake android. Project ini bener-bener nguras waktu ngulik modul HC-05 sampe 3 hari wkwkwk, tapi puas banget pas jadi.</p>
+                <div class="hobi-list"><span class="hobi-tag">MIT App Inventor</span><span class="hobi-tag">Arduino</span></div>
+            </div>
+            <div class="card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>Speedo digital (WIP)</h3>
+                <p>Masih tahap riset, mau bikin speedometer motor pake sensor hall effect + OLED biar keliatan keren. Jujur lagi seriusin supaya bisa dipasang di motor inceran gw.</p>
+                <div class="hobi-list"><span class="hobi-tag">OLED 0.96"</span><span class="hobi-tag">Arduino Nano</span></div>
+            </div>
+            <div class="card">
+                <i class="fas fa-globe"></i>
+                <h3>Website Portfolio ini 🤙</h3>
+                <p>Hasil belajar HTML/CSS + JS dari otodidak, eksperimen sendiri, lihat referensi dari berbagai sumber. Biar temen-temen bisa liat progress gw dari noob sampai bisa bikin halaman kaya gini.</p>
+                <div class="hobi-list"><span class="hobi-tag">HTML/CSS</span><span class="hobi-tag">JavaScript</span></div>
+            </div>
+        </div>
+        <div style="margin-top: 2rem; background: #0f1628; border-radius: 28px; padding: 1rem 1.6rem; border-left: 4px solid #3b82f6;">
+            <i class="fas fa-microphone-alt"></i> <strong>Pesan dari gw:</strong> "Kalian boleh nilai gw pemalu, tapi jangan salah, kalo udah ngomongin arduino atau motor, gw bisa ngalahin anak extrovert. Siapa tau nanti kita kolab project seru! gaskeun 🚀" 
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Rasyaa Alfaraizel Damian — still learning, still passionate. <i class="fas fa-heart" style="color:#3b82f6;"></i> From Jakarta Barat with gas.</p>
+        <p style="font-size: 0.8rem;">#OtodidakArduino | #CodingDariBangHaikal | #AnakMotor</p>
+    </footer>
+</div>
+
+<script>
+    console.log("Porto Rasyaa — otodidak arduino, coding dari bang haikal, pemalu tapi keren! 🤙");
+    document.querySelectorAll('.btn-primary, .btn-outline').forEach(btn => {
+        btn.addEventListener('mouseenter', (e) => {
+            btn.style.transform = "scale(1.02)";
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = "scale(1)";
+        });
+    });
+</script>
+</body>
+</html>
